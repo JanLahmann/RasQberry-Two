@@ -15,10 +15,8 @@ qiskit-aer
 # Application modules
 # =============================================================================
 qiskit-algorithms
-qiskit-optimization
 qiskit-machine-learning
 qiskit-nature
-qiskit-finance
 qiskit-experiments
 
 # =============================================================================
