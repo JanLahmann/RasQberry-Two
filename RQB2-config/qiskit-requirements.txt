@@ -41,6 +41,8 @@ pandas
 sympy
 seaborn
 pillow
+networkx  # IBM tutorials (came with qiskit-optimization until #467)
+yfinance  # IBM tutorial global-data-quantum-optimizer (came with qiskit-finance until #467)
 
 # =============================================================================
 # Hardware integration (RasQberry-specific)
