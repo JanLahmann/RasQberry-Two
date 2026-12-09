@@ -3,8 +3,8 @@
   "blocked": [
     {
       "prefix": "ghcr.io/qubins/",
-      "reason": "GitHub flagged the QuBins org on 2026-11-09; its images cannot be pulled anonymously. Qiskit Live and QuBins are dev-level demos meanwhile. When it is lifted, pin 2.5-xl-20261103.",
-      "until": "2026-11-27"
+      "reason": "GitHub flagged the QuBins org on 2026-11-09; GHCR refuses its images (403). QuBins moves to a new GitHub org (Jan, 2026-12-01): re-pin Qiskit Live and QuBins to the new org's images, then remove this entry. Qiskit Live and QuBins are dev-level demos meanwhile.",
+      "until": "2027-01-15"
     }
   ]
 }
