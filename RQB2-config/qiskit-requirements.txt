@@ -15,10 +15,8 @@ qiskit-aer
 # Application modules
 # =============================================================================
 qiskit-algorithms
-qiskit-optimization
 qiskit-machine-learning
 qiskit-nature
-qiskit-finance
 qiskit-experiments
 
 # =============================================================================
@@ -43,6 +41,8 @@ pandas
 sympy
 seaborn
 pillow
+networkx  # IBM tutorials (came with qiskit-optimization until #467)
+yfinance  # IBM tutorial global-data-quantum-optimizer (came with qiskit-finance until #467)
 
 # =============================================================================
 # Hardware integration (RasQberry-specific)

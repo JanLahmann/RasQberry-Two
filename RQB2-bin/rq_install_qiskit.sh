@@ -133,10 +133,9 @@ for pkg in "${HW_PACKAGES[@]}"; do
     fi
 done
 
-# Pre-install source-only packages that are dependencies of cached packages
-# These need PyPI access and must be installed before --no-index install
+# Pre-install netifaces: source-only, needs PyPI access before the --no-index install
 echo "Pre-installing source-only dependencies..."
-pip install --prefer-binary docplex netifaces || true
+pip install --prefer-binary netifaces || true
 
 # Install everything from wheel cache (or download if not cached)
 echo "Installing $QISKIT_SPEC and additional packages..."
@@ -163,7 +162,7 @@ else
         "$QISKIT_SPEC" qiskit-ibm-runtime qiskit-aer
 fi
 
-# Note: source-only packages (docplex, netifaces) are pre-installed above
+# Note: the source-only netifaces is pre-installed above
 
 # =============================================================================
 # Verification
