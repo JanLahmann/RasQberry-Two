@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-09T15:38:56Z",
+  "generated": "2026-12-09T15:39:55Z",
   "streams": {
     "stable": {
       "tag": null,
@@ -39,15 +39,13 @@
       "image_download_size": 1976311900,
       "extract_size": 9261023232,
       "extract_sha256": "9e28a2644dec6f9342b289a9f1f91f6d19cb8a42700ebd8cb767469f5a49f9d8",
-      "image_sha256": "8d4802c01f6ce6bd644f909451ae06d50876f573077ba7d53a82803c4b2b74ed",
       "ab_image_url": "https://github.com/JanLahmann/RasQberry-Two/releases/download/development-2026-12-09-160445/rasqberry-development-2026-12-09-160445-ab.img.xz",
       "ab_extract_sha256": "580bfa020664134ad72e9f0c6150ac259c822d7af50d58e75538c2eee44fdec5",
       "ab_image_sha256": "a771db9b678963b80b4c5df2431d31065a87912c46284a7fb7ea12de98f80f53",
-      "ab_image_download_size": 2023734072,
       "ab_extract_size": 12398362624,
+      "ab_image_download_size": 2023734072,
       "highlights": [
-        "Drop the archived qiskit-finance and qiskit-optimization (#468)",
-        "Pin check: extend the known QuBins block to 2027-01-15 (#469)"
+        "Development build - see release notes for details"
       ]
     }
   }
