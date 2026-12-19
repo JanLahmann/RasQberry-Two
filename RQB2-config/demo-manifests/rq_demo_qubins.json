@@ -19,9 +19,9 @@
   ],
   "entrypoint": {
     "type": "docker",
-    "docker_image": "ghcr.io/qubins/images@sha256:dd8f4f727fe450c9a13c8eb1404e5c471274f28f91be8bdf1fac14436ff33a48",
-    "docker_image_tag": "2.5-xl-20261008",
-    "docker_image_fallback": "ghcr.io/qubins/images:2.5-xl",
+    "docker_image": "ghcr.io/qubins-org/images@sha256:3dc9bb1a9ab4b6f973512d1d60205ac276e6948e5e40040dfe9ed179af4306b6",
+    "docker_image_tag": "2.5-xl-20261216",
+    "docker_image_fallback": "ghcr.io/qubins-org/images:2.5-xl",
     "docker_image_choice": true,
     "docker_port": 8894,
     "launcher": "rq_qubins.sh"

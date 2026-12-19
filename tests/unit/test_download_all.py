@@ -340,7 +340,7 @@ def test_remove_takes_the_docker_image(box, tmp_path):
     proc = box(_REMOVE, ["quantum-lab", "--yes"])
     assert proc.returncode == 0, proc.stdout + proc.stderr
     # the pinned image (by digest, Jan Q8)
-    assert "rmi ghcr.io/qubins/images@sha256:" in log.read_text()
+    assert "rmi ghcr.io/qubins-org/images@sha256:" in log.read_text()
 
 
 # --- R-121 ------------------------------------------------------------------

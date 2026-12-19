@@ -2,7 +2,7 @@
 A pinned Docker image that its registry no longer offers (2026-10-06).
 
 QuBins prunes old builds, and Qiskit Live's pin (a digest) went with them:
-its first start failed with "The registry does not offer ghcr.io/qubins/
+its first start failed with "The registry does not offer ghcr.io/qubins-org/
 images@sha256:... (any more)". Now:
 
   * rq_docker_pull downloads the manifest's fallback tag
@@ -225,9 +225,9 @@ def test_every_shipped_digest_pin_has_a_fallback_tag_of_the_same_image():
 
 def test_the_validator_wants_the_fallback(tmp_path):
     src = json.load(open(os.path.join(_MANIFESTS, "rq_demo_quantum-lab.json")))
-    for fallback, ok in [(None, False), ("ghcr.io/qubins/images:2.5-xl", True),
+    for fallback, ok in [(None, False), ("ghcr.io/qubins-org/images:2.5-xl", True),
                          ("ghcr.io/other/images:2.5-xl", False),
-                         ("ghcr.io/qubins/images@sha256:" + "a" * 64, False)]:
+                         ("ghcr.io/qubins-org/images@sha256:" + "a" * 64, False)]:
         m = json.loads(json.dumps(src))
         if fallback is None:
             del m["entrypoint"]["docker_image_fallback"]
@@ -271,7 +271,7 @@ def test_update_demos_lists_the_versions_when_the_one_in_use_is_gone(monkeypatch
              "2.5-xl": fact("sha256:25", "2026-10-06T10:57:27Z"),
              "latest-xl": fact("sha256:25", "2026-10-06T10:57:27Z"),
              "2.3-xl": fact("sha256:23", "2026-10-06T10:58:01Z")}   # built last
-    gone = "ghcr.io/qubins/images@sha256:" + "a" * 64
+    gone = "ghcr.io/qubins-org/images@sha256:" + "a" * 64
     rc, rows = _versions(monkeypatch, facts, ["2.3-xl", "2.4-xl", "2.5-xl"],
                          [gone, "--tags", r"^[0-9]+\.[0-9]+-xl$", "--latest", "latest-xl"])
     assert rc == 0
@@ -292,8 +292,8 @@ def _pins_module():
 
 
 @pytest.mark.parametrize("image, parts", [
-    ("ghcr.io/qubins/images@sha256:abc", ("ghcr.io", "qubins/images", "sha256:abc")),
-    ("ghcr.io/qubins/images:2.5-xl", ("ghcr.io", "qubins/images", "2.5-xl")),
+    ("ghcr.io/qubins-org/images@sha256:abc", ("ghcr.io", "qubins-org/images", "sha256:abc")),
+    ("ghcr.io/qubins-org/images:2.5-xl", ("ghcr.io", "qubins-org/images", "2.5-xl")),
     ("ghcr.io/janlahmann/racetraq", ("ghcr.io", "janlahmann/racetraq", "latest")),
     ("python:3.11", ("registry-1.docker.io", "library/python", "3.11")),
     ("someone/app", ("registry-1.docker.io", "someone/app", "latest")),
@@ -331,11 +331,11 @@ def _fake_registry(manifests):
 
 def test_pin_check_tells_offered_gone_and_no_answer():
     mod = _pins_module()
-    ok = "https://ghcr.io/v2/qubins/images/manifests/2.5-xl"
+    ok = "https://ghcr.io/v2/qubins-org/images/manifests/2.5-xl"
     opener = _fake_registry({ok: 200,
                              "https://ghcr.io/v2/x/down/manifests/1": "offline"})
-    assert mod.offered("ghcr.io/qubins/images:2.5-xl", opener) == "ok"
-    assert mod.offered("ghcr.io/qubins/images@sha256:aaa", opener) == "gone"
+    assert mod.offered("ghcr.io/qubins-org/images:2.5-xl", opener) == "ok"
+    assert mod.offered("ghcr.io/qubins-org/images@sha256:aaa", opener) == "gone"
     assert mod.offered("ghcr.io/x/down:1", opener).startswith("error")
 
 
@@ -372,11 +372,11 @@ def test_a_known_blocked_registry_is_reported_until_its_date(tmp_path):
     import datetime
     known = tmp_path / "blocked.json"
     known.write_text(json.dumps({"blocked": [
-        {"prefix": "ghcr.io/qubins/", "reason": "flagged", "until": "2026-11-27"}]}))
+        {"prefix": "ghcr.io/qubins-org/", "reason": "flagged", "until": "2026-11-27"}]}))
     mod = _pins_module()
     day = datetime.date(2026, 11, 13)
-    assert mod.known_blocked("ghcr.io/qubins/images:2.5-xl", str(known), day)["reason"] == "flagged"
+    assert mod.known_blocked("ghcr.io/qubins-org/images:2.5-xl", str(known), day)["reason"] == "flagged"
     assert mod.known_blocked("ghcr.io/janlahmann/doqumentation:x", str(known), day) is None
     # after its date the image fails the check again
-    assert mod.known_blocked("ghcr.io/qubins/images:2.5-xl", str(known), datetime.date(2026, 11, 28)) is None
-    assert mod.known_blocked("ghcr.io/qubins/images:2.5-xl", str(tmp_path / "missing.json"), day) is None
+    assert mod.known_blocked("ghcr.io/qubins-org/images:2.5-xl", str(known), datetime.date(2026, 11, 28)) is None
+    assert mod.known_blocked("ghcr.io/qubins-org/images:2.5-xl", str(tmp_path / "missing.json"), day) is None

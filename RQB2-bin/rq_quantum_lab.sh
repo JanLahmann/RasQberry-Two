@@ -6,7 +6,7 @@ set -euo pipefail
 #
 # Description:
 #   Runs a local JupyterLab quantum environment in a Docker container using the
-#   QuBins signed community image (ghcr.io/qubins/images, pinned by digest). The IBM
+#   QuBins signed community image (ghcr.io/qubins-org/images, pinned by digest). The IBM
 #   Quantum Learning course notebooks - the same Qiskit/documentation content
 #   the ibm-courses demo installs - are mounted read-only into the container so
 #   users can run the official courses fully locally.

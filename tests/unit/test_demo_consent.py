@@ -226,7 +226,7 @@ def test_download_time_from_the_size(mb, text):
 
 def test_an_image_download_states_its_time_from_the_size(box):
     proc = _common(box, 'rq_confirm_download "Lab" 890 4000 --time "1-3 minutes" '
-                        '--image ghcr.io/qubins/images:2.5-xl --url ""; echo "RC=$?"')
+                        '--image ghcr.io/qubins-org/images:2.5-xl --url ""; echo "RC=$?"')
     assert "RC=0" in proc.stdout, proc.stdout + proc.stderr
     (call,) = box.dialogs()
     text = call[call.index("--yesno") + 1]
@@ -246,7 +246,7 @@ def test_docker_manifest_time_matches_the_size(demo_id):
 
 
 
-_LAB = "ghcr.io/qubins/images@sha256:" + "d" * 64
+_LAB = "ghcr.io/qubins-org/images@sha256:" + "d" * 64
 
 
 def _curl_blocking(box, pattern):
@@ -427,7 +427,7 @@ def test_docker_demo_first_start_pulls_through_the_progress_line(box, rc):
          'exit 0\n')
     proc = box([_ENGINE, "quantum-lab", "--install-only"])
     calls = log.read_text()
-    assert "pull -q ghcr.io/qubins/images@sha256:" in calls, calls
+    assert "pull -q ghcr.io/qubins-org/images@sha256:" in calls, calls
     if rc == 0:
         assert proc.returncode == 0, proc.stdout + proc.stderr
         assert "Downloading Qiskit Live" in proc.stdout + proc.stderr
