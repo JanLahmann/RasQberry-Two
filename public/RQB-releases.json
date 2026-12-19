@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T20:16:05Z",
+  "generated": "2026-12-19T03:30:00Z",
   "streams": {
     "stable": {
       "tag": null,
@@ -45,8 +45,7 @@
       "ab_extract_size": 12398362624,
       "ab_image_download_size": 2023734072,
       "highlights": [
-        "Bump version to development-2026-12-09-160445",
-        "Drop the archived qiskit-finance and qiskit-optimization (#468)"
+        "Development build - see release notes for details"
       ]
     }
   }
