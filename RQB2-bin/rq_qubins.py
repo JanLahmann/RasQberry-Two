@@ -7,7 +7,7 @@ This helper does the parts that are easier to test in Python:
 
   images    the QuBins images to offer, one tab-separated line each:
                 REF  TAG  QISKIT  VARIANT  DATE  DOWNLOAD_MB  MARKS
-            REF is "ghcr.io/qubins/images@sha256:..." (the multi-platform
+            REF is "ghcr.io/qubins-org/images@sha256:..." (the multi-platform
             index, as the manifest pins it). MARKS: comma-separated "tested"
             (the release pin), "downloaded" (on this Pi), "in-use" (the image
             QuBins ran last), or "-". The tested image comes first, then the
@@ -72,7 +72,7 @@ import urllib.error
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rq_image_versions as riv  # noqa: E402
 
-REPO = "qubins/images"
+REPO = "qubins-org/images"
 IMAGE = "ghcr.io/" + REPO
 ARCH = "arm64"
 # A monthly snapshot tag: 2.6-xl-20261020
@@ -273,7 +273,10 @@ def _load_cache(path):
         with open(path, encoding="utf-8") as fh:
             data = json.load(fh)
         if isinstance(data.get("entries"), list):
-            return float(data.get("time", 0)), data["entries"]
+            # entries from before the move to qubins-org (Dec 2026) are dropped
+            entries = [e for e in data["entries"] if _is_qubins(str(e.get("ref", "")))]
+            if entries or not data["entries"]:
+                return float(data.get("time", 0)), entries
     except (OSError, ValueError, TypeError, AttributeError):
         pass
     return None, None
@@ -610,7 +613,7 @@ def main(argv=None):
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("images", help="list the QuBins images to offer")
-    p.add_argument("--pin", required=True, help="the release pin (ghcr.io/qubins/images@sha256:...)")
+    p.add_argument("--pin", required=True, help="the release pin (ghcr.io/qubins-org/images@sha256:...)")
     p.add_argument("--pin-tag", default="", help="the pin's snapshot tag")
     p.add_argument("--pin-mb", type=int, default=0, help="the pin's download size (MB)")
     p.add_argument("--in-use", default="", help="the image QuBins runs now")

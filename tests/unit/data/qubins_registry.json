@@ -1,5 +1,5 @@
 {
- "_doc": "ghcr.io answers for ghcr.io/qubins/images (shaped like the real ones, 2026-10): tags/list, manifests by tag or digest (digest = Docker-Content-Digest), config blobs. Read by rq_qubins.py with RQ_QUBINS_REGISTRY_FILE (tests).",
+ "_doc": "ghcr.io answers for ghcr.io/qubins-org/images (shaped like the real ones, 2026-10): tags/list, manifests by tag or digest (digest = Docker-Content-Digest), config blobs. Read by rq_qubins.py with RQ_QUBINS_REGISTRY_FILE (tests).",
  "tags": [
   "2.6-xl-20261020",
   "2.6-small-20261020",
@@ -123,7 +123,7 @@
    }
   },
   "2.5-xl-20261008": {
-   "digest": "sha256:dd8f4f727fe450c9a13c8eb1404e5c471274f28f91be8bdf1fac14436ff33a48",
+   "digest": "sha256:3dc9bb1a9ab4b6f973512d1d60205ac276e6948e5e40040dfe9ed179af4306b6",
    "body": {
     "schemaVersion": 2,
     "mediaType": "application/vnd.oci.image.index.v1+json",

@@ -74,7 +74,7 @@ def parse_image(image):
     Split an image reference into registry, repository and reference.
 
     Args:
-        image (str): e.g. "ghcr.io/qubins/images@sha256:...", "python:3.11"
+        image (str): e.g. "ghcr.io/qubins-org/images@sha256:...", "python:3.11"
 
     Returns:
         tuple: (registry host, repository, tag or digest)

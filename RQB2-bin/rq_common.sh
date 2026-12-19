@@ -1747,7 +1747,7 @@ rq_image_registry_url() {
 # and, for ghcr.io, the host its layers come from
 # (pkg-containers.githubusercontent.com). A school network that lets
 # ghcr.io through but blocks the layer host fails only mid-download.
-# Usage: rq_image_download_urls ghcr.io/qubins/images@sha256:...
+# Usage: rq_image_download_urls ghcr.io/qubins-org/images@sha256:...
 RQ_GHCR_LAYER_URL="${RQ_GHCR_LAYER_URL:-https://pkg-containers.githubusercontent.com/}"
 rq_image_download_urls() {
     local reg
@@ -2925,7 +2925,7 @@ _rq_pull_progress() {
 # ("Downloading racetraQ ... 120 of about 530 MB, 45s") instead of Docker's
 # list of layers (#23); on failure Docker's own reason, not "check your
 # internet connection" (R-038).
-# FALLBACK (a tag of the same image, e.g. ghcr.io/qubins/images:2.5-xl): when
+# FALLBACK (a tag of the same image, e.g. ghcr.io/qubins-org/images:2.5-xl): when
 # the registry no longer offers IMAGE itself ("manifest unknown": a digest its
 # publisher pruned, as QuBins did with Qiskit Live's pin in 2026-10), that tag
 # is downloaded instead, and one line says so. Every other failure (offline,
@@ -3052,6 +3052,18 @@ rq_docker_drop_old() {
         [ "$id" = "$keep_id" ] && continue
         docker image rm "$id" >/dev/null 2>&1 \
             && info "Removed an older version of $repo"
+    done
+    return 0
+}
+
+# Images of the old QuBins org: GitHub flagged it (Nov 2026) and the images
+# moved to ghcr.io/qubins-org, so these can never be started or updated again.
+# Usage: rq_qubins_drop_old_org
+rq_qubins_drop_old_org() {
+    local id
+    for id in $(docker images --no-trunc -q ghcr.io/qubins/images 2>/dev/null | sort -u); do
+        docker image rm "$id" >/dev/null 2>&1 \
+            && info "Removed a QuBins image from the old ghcr.io/qubins org"
     done
     return 0
 }
