@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T11:24:35Z",
+  "generated": "2026-12-19T11:25:16Z",
   "streams": {
     "stable": {
       "tag": null,
@@ -39,14 +39,15 @@
       "image_download_size": 1977808288,
       "extract_size": 9252634624,
       "extract_sha256": "8de19b3d232a13e780a6715096dfaf66bb5dd6e86f55aff6843f276c48f298a0",
-      "image_sha256": "392383fd822dafb92a3579e472cbf9c59b75065432d611be5474dafdffdc6eb8",
       "ab_image_url": "https://github.com/JanLahmann/RasQberry-Two/releases/download/development-2026-12-19-115846/rasqberry-development-2026-12-19-115846-ab.img.xz",
       "ab_extract_sha256": "9b5585192f97440ac694e47ebc4608604205d1fdfe064afa94b6e26f665c4c53",
       "ab_image_sha256": "98f999970e70647553f2482023cf0466627142060245314f18c8bb7fd602937c",
-      "ab_image_download_size": 2023053180,
       "ab_extract_size": 12398362624,
+      "ab_image_download_size": 2023053180,
       "highlights": [
-        "QuBins moved to qubins-org: re-pin Qiskit Live and QuBins (#471)"
+        "Bump version to development-2026-12-19-115846",
+        "QuBins moved to qubins-org: re-pin Qiskit Live and QuBins (#471)",
+        "Generate RQB-images.json and RQB-releases.json for dev release development-2026-12-09-160445"
       ]
     }
   }
