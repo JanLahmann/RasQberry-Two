@@ -3056,6 +3056,18 @@ rq_docker_drop_old() {
     return 0
 }
 
+# Images of the old QuBins org: GitHub flagged it (Nov 2026) and the images
+# moved to ghcr.io/qubins-org, so these can never be started or updated again.
+# Usage: rq_qubins_drop_old_org
+rq_qubins_drop_old_org() {
+    local id
+    for id in $(docker images --no-trunc -q ghcr.io/qubins/images 2>/dev/null | sort -u); do
+        docker image rm "$id" >/dev/null 2>&1 \
+            && info "Removed a QuBins image from the old ghcr.io/qubins org"
+    done
+    return 0
+}
+
 # The name other computers reach this Pi by: the one avahi announces. When
 # another device on the network has <hostname>.local already, avahi calls
 # this Pi <hostname>-2.local (R-063), and <hostname>.local reaches the other

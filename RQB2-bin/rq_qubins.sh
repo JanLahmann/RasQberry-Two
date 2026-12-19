@@ -283,6 +283,7 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
         rq_docker_pull "$IMAGE" "$TITLE $LABEL" "$MB" "$fallback"
     fi
     IMAGE="$RQ_DOCKER_PULLED"
+    rq_qubins_drop_old_org
     # Other QuBins images stay (dropping the older ones would remove Qiskit
     # Live's too): Remove a demo frees the space
 fi

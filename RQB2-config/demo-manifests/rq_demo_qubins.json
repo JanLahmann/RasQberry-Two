@@ -31,9 +31,9 @@
     "download_all": false,
     "download": {
       "what": "A QuBins Docker image from ghcr.io (you choose which), and the notebooks you choose",
-      "download_mb": 890,
+      "download_mb": 1030,
       "disk_mb": 4000,
-      "time": "2-15 minutes"
+      "time": "3-18 minutes"
     },
     "update": {
       "docker_tags": "^[0-9]+\\.[0-9]+-(xl|small)(-[0-9]{8})?$",

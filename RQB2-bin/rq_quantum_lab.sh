@@ -127,6 +127,7 @@ if ! docker image inspect "$DOCKER_IMAGE" >/dev/null 2>&1; then
     rq_demo_docker_pull quantum-lab "$DOCKER_IMAGE" "Qiskit Live (QuBins)"
     DOCKER_IMAGE="$RQ_DOCKER_PULLED"
     rq_docker_drop_old "$DOCKER_IMAGE"
+    rq_qubins_drop_old_org
 fi
 
 mkdir -p "$WORK_DIR"

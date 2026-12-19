@@ -2,7 +2,7 @@
 A pinned Docker image that its registry no longer offers (2026-10-06).
 
 QuBins prunes old builds, and Qiskit Live's pin (a digest) went with them:
-its first start failed with "The registry does not offer ghcr.io/qubins-org/
+its first start failed with "The registry does not offer ghcr.io/qubins/
 images@sha256:... (any more)". Now:
 
   * rq_docker_pull downloads the manifest's fallback tag

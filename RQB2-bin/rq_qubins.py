@@ -275,7 +275,8 @@ def _load_cache(path):
         if isinstance(data.get("entries"), list):
             # entries from before the move to qubins-org (Dec 2026) are dropped
             entries = [e for e in data["entries"] if _is_qubins(str(e.get("ref", "")))]
-            return float(data.get("time", 0)), entries
+            if entries or not data["entries"]:
+                return float(data.get("time", 0)), entries
     except (OSError, ValueError, TypeError, AttributeError):
         pass
     return None, None
