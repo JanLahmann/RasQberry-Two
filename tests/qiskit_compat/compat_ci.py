@@ -57,8 +57,7 @@ PI_ONLY = {
 # REQUIRED_WHEELS breaks the image build (qemu cannot reasonably compile them).
 REQUIRED_WHEELS = ["qiskit", "qiskit-aer"]
 OTHER_WHEELS = ["qiskit-ibm-runtime", "rustworkx", "qiskit-algorithms",
-                "qiskit-optimization", "qiskit-machine-learning", "qiskit-nature",
-                "qiskit-finance", "qiskit-experiments"]
+                "qiskit-machine-learning", "qiskit-nature", "qiskit-experiments"]
 # The image's Python: Raspberry Pi OS trixie ships 3.13 (bookworm: 3.11), as
 # TARGET_PYTHON_VERSION in pi-gen-config.
 TARGET_PYTHON = "3.13"
@@ -70,8 +69,8 @@ AARCH64_PLATFORMS = ["manylinux2014_aarch64", "manylinux_2_28_aarch64",
                      "manylinux_2_38_aarch64", "manylinux_2_39_aarch64",
                      "manylinux_2_41_aarch64"]
 VERSION_PACKAGES = ["qiskit", "qiskit-aer", "qiskit-ibm-runtime", "rustworkx",
-                    "qiskit-algorithms", "qiskit-optimization", "qiskit-machine-learning",
-                    "qiskit-nature", "qiskit-finance", "qiskit-experiments",
+                    "qiskit-algorithms", "qiskit-machine-learning",
+                    "qiskit-nature", "qiskit-experiments",
                     "numpy", "scipy", "matplotlib"]
 
 

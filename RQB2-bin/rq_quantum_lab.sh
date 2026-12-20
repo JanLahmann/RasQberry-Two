@@ -6,7 +6,7 @@ set -euo pipefail
 #
 # Description:
 #   Runs a local JupyterLab quantum environment in a Docker container using the
-#   QuBins signed community image (ghcr.io/qubins/images, pinned by digest). The IBM
+#   QuBins signed community image (ghcr.io/qubins-org/images, pinned by digest). The IBM
 #   Quantum Learning course notebooks - the same Qiskit/documentation content
 #   the ibm-courses demo installs - are mounted read-only into the container so
 #   users can run the official courses fully locally.
@@ -127,6 +127,7 @@ if ! docker image inspect "$DOCKER_IMAGE" >/dev/null 2>&1; then
     rq_demo_docker_pull quantum-lab "$DOCKER_IMAGE" "Qiskit Live (QuBins)"
     DOCKER_IMAGE="$RQ_DOCKER_PULLED"
     rq_docker_drop_old "$DOCKER_IMAGE"
+    rq_qubins_drop_old_org
 fi
 
 mkdir -p "$WORK_DIR"

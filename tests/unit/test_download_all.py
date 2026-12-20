@@ -221,7 +221,7 @@ def test_estimates_follow_the_measured_times(box):
     # Grokking: 15-90 s, not 10-30 (download, patch, server: ~80 s on a Pi 5)
     assert "Time:      about 2-5 minutes" in first, first
     # from the size (3.9 GB): fast internet and slow Wi-Fi, as each Docker demo's box
-    assert "Time:      about 9 min on fast internet, up to 65 min on slow Wi-Fi" in docker, docker
+    assert "Time:      about 9 min on fast internet, up to 67 min on slow Wi-Fi" in docker, docker
     assert "Space:     up to 14.6 GB (the images share parts, so usually less)" in docker, docker
 
 
@@ -340,7 +340,7 @@ def test_remove_takes_the_docker_image(box, tmp_path):
     proc = box(_REMOVE, ["quantum-lab", "--yes"])
     assert proc.returncode == 0, proc.stdout + proc.stderr
     # the pinned image (by digest, Jan Q8)
-    assert "rmi ghcr.io/qubins/images@sha256:" in log.read_text()
+    assert "rmi ghcr.io/qubins-org/images@sha256:" in log.read_text()
 
 
 # --- R-121 ------------------------------------------------------------------

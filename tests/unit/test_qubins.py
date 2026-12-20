@@ -36,7 +36,7 @@ _LAUNCHER = os.path.join(_BIN, "rq_qubins.sh")
 _ENGINE = os.path.join(_BIN, "rq_demo_run.sh")
 _FIXTURE = os.path.join(_HERE, "data", "qubins_registry.json")
 
-_PIN = "ghcr.io/qubins/images@sha256:dd8f4f727fe450c9a13c8eb1404e5c471274f28f91be8bdf1fac14436ff33a48"
+_PIN = "ghcr.io/qubins-org/images@sha256:3dc9bb1a9ab4b6f973512d1d60205ac276e6948e5e40040dfe9ed179af4306b6"
 _PIN_TAG = "2.5-xl-20261008"
 
 
@@ -58,7 +58,7 @@ def _manifest(demo_id):
 
 def _fixture_ref(tag):
     with open(_FIXTURE, encoding="utf-8") as fh:
-        return "ghcr.io/qubins/images@" + json.load(fh)["manifests"][tag]["digest"]
+        return "ghcr.io/qubins-org/images@" + json.load(fh)["manifests"][tag]["digest"]
 
 
 def _images(*args, registry=_FIXTURE):
@@ -102,7 +102,7 @@ def test_the_list_from_the_registry_fixture():
 
 
 def test_in_use_is_marked_and_kept_when_the_registry_lacks_it():
-    gone = "ghcr.io/qubins/images@sha256:" + "e" * 64
+    gone = "ghcr.io/qubins-org/images@sha256:" + "e" * 64
     _, rows = _images("--in-use", _fixture_ref("2.6-small-20261020"))
     assert [r[6] for r in rows if r[1] == "2.6-small-20261020"] == ["in-use"]
     _, rows = _images("--in-use", gone, "--in-use-label", "2.2-xl-20260801")
@@ -149,8 +149,8 @@ def test_choices_are_remembered(tmp_path):
     run("remember", "--state", str(state), "--image", ref, "--label", "x", "--content", "")
     assert run("last", "--state", str(state)).stdout == f"{ref}\tx\t\n"
     # a fallback tag that was downloaded instead of a pruned snapshot
-    assert run("remember", "--state", str(state), "--image", "ghcr.io/qubins/images:2.6-xl").returncode == 0
-    assert run("last", "--state", str(state)).stdout.startswith("ghcr.io/qubins/images:2.6-xl\t")
+    assert run("remember", "--state", str(state), "--image", "ghcr.io/qubins-org/images:2.6-xl").returncode == 0
+    assert run("last", "--state", str(state)).stdout.startswith("ghcr.io/qubins-org/images:2.6-xl\t")
     # only QuBins images; a broken file counts as none
     assert run("remember", "--state", str(state), "--image", "ghcr.io/other/x@sha256:1").returncode == 2
     state.write_text("{broken")
@@ -517,7 +517,7 @@ def test_manifest_is_valid_beta_and_pinned_like_qiskit_live():
     # the tested default is a monthly snapshot pinned by digest, as Qiskit Live's
     assert ep["docker_image"] == lab["entrypoint"]["docker_image"]
     assert qb.parse_tag(ep["docker_image_tag"]) is not None
-    assert ep["docker_image_fallback"] == "ghcr.io/qubins/images:" + ep["docker_image_tag"].rsplit("-", 1)[0]
+    assert ep["docker_image_fallback"] == "ghcr.io/qubins-org/images:" + ep["docker_image_tag"].rsplit("-", 1)[0]
     assert m["install"]["download_all"] is False
     import re
     tags = re.compile(m["install"]["update"]["docker_tags"])

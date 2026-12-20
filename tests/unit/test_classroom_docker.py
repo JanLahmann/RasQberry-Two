@@ -167,7 +167,7 @@ def test_versions_same_build_date_ordered_by_version(monkeypatch):
     facts = {"2.4-xl": _fact("sha256:24", t), "2.5-xl": _fact("sha256:25", t),
              "latest-xl": _fact("sha256:25", t), "1.4-xl": _fact("sha256:14", t)}
     rc, rows = _run_versions(monkeypatch, facts, ["1.4-xl", "2.4-xl", "2.5-xl"],
-                             ["ghcr.io/qubins/images:2.4-xl", "--tags", r"^[0-9]+\.[0-9]+-xl$",
+                             ["ghcr.io/qubins-org/images:2.4-xl", "--tags", r"^[0-9]+\.[0-9]+-xl$",
                               "--latest", "latest-xl"])
     assert rc == 0
     assert [(r[1], r[-1]) for r in rows] == [("latest-xl (latest), 2.5-xl", "newer"),
@@ -185,7 +185,7 @@ _QLAB = ["--tags", r"^[0-9]+\.[0-9]+-xl(-[0-9]{8})?$", "--latest", "latest-xl", 
 
 def test_quantum_lab_versions_by_qiskit_not_build_date(monkeypatch):
     """Qiskit 2.0-2.4 built a day after the 2.5.2 pin are not "newer"."""
-    pin = "ghcr.io/qubins/images@sha256:pin"
+    pin = "ghcr.io/qubins-org/images@sha256:pin"
     facts = {
         "sha256:pin": _qfact("sha256:pin", "2026-10-08T11:04:51Z", "2.5.2"),
         "2.5-xl-20261008": _qfact("sha256:pin", "2026-10-08T11:04:51Z", "2.5.2"),
@@ -208,7 +208,7 @@ def test_quantum_lab_versions_by_qiskit_not_build_date(monkeypatch):
 
 
 def test_quantum_lab_pin_gone_offers_snapshots_newest_qiskit_first(monkeypatch):
-    gone = "ghcr.io/qubins/images@sha256:" + "a" * 64
+    gone = "ghcr.io/qubins-org/images@sha256:" + "a" * 64
     facts = {
         "2.4-xl-20261008": _qfact("sha256:24s", "2026-10-08T11:05:30Z", "2.4.2"),
         "2.5-xl-20261008": _qfact("sha256:25s", "2026-10-08T11:04:51Z", "2.5.2"),
@@ -228,7 +228,7 @@ def test_snapshot_tags_listed_before_moving_tags(monkeypatch):
              "latest-xl": _qfact("sha256:new", "2026-10-08T00:00:00Z", "2.5.2"),
              "2.5-xl-20261008": _qfact("sha256:new", "2026-10-08T00:00:00Z", "2.5.2")}
     rc, rows = _run_versions(monkeypatch, facts, ["2.5-xl", "2.5-xl-20261008"],
-                             ["ghcr.io/qubins/images@sha256:old", *_QLAB])
+                             ["ghcr.io/qubins-org/images@sha256:old", *_QLAB])
     assert rows[0][1] == "latest-xl (latest), 2.5-xl-20261008, 2.5-xl"
 
 
