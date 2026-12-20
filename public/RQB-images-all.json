@@ -1,8 +1,50 @@
 {
-  "generated": "2026-12-20T03:10:48Z",
+  "generated": "2026-12-20T07:38:37Z",
   "description": "All RasQberry image versions for development and testing",
-  "count": 79,
+  "count": 81,
   "releases": [
+    {
+      "name": "RasQberry Two Beta (64-bit)",
+      "description": "RasQberry beta release with latest features (may be unstable)",
+      "icon": "https://rasqberry.org/Artwork/RasQberry 2 Logo Cube 64x64.png",
+      "url": "https://github.com/JanLahmann/RasQberry-Two/releases/download/beta-2026-12-20-070051/rasqberry-beta-2026-12-20.img.xz",
+      "extract_size": 9252634624,
+      "extract_sha256": "f0181d77db757a0e11021e09017b3ba365d97912e3451c1a336c27ba4bbe285d",
+      "image_download_size": 1686987316,
+      "image_sha256": "ea5a458af7cacf985f4dc0f80dec87d6a3025e660fd94a690222d52f405bfd30",
+      "release_date": "2026-12-20",
+      "init_format": "systemd",
+      "devices": [
+        "pi5-64bit",
+        "pi4-64bit"
+      ],
+      "website": "https://rasqberry.org",
+      "image_type": "standard",
+      "_release_tag": "beta-2026-12-20-070051",
+      "_branch": "beta",
+      "_published": "2026-12-20T06:01:42Z"
+    },
+    {
+      "name": "RasQberry Two Beta A/B (64-bit)",
+      "description": "RasQberry beta release with A/B boot support",
+      "icon": "https://rasqberry.org/Artwork/RasQberry 2 Logo Cube 64x64.png",
+      "url": "https://github.com/JanLahmann/RasQberry-Two/releases/download/beta-2026-12-20-070051/rasqberry-beta-2026-12-20-ab.img.xz",
+      "extract_size": 12398362624,
+      "extract_sha256": "48e7cab641c6fbb32e69f28533ce6197be49028a7c2b08164707e4f1a15e090b",
+      "image_download_size": 1732666324,
+      "image_sha256": "62e2f719c24a5197f1fcc94bf6c629364500b0360c516ea6fce7a5abf0127a0b",
+      "release_date": "2026-12-20",
+      "init_format": "systemd",
+      "devices": [
+        "pi5-64bit",
+        "pi4-64bit"
+      ],
+      "website": "https://rasqberry.org",
+      "image_type": "ab",
+      "_release_tag": "beta-2026-12-20-070051",
+      "_branch": "beta",
+      "_published": "2026-12-20T06:01:42Z"
+    },
     {
       "name": "RasQberry Two Dev (64-bit)",
       "description": "RasQberry development build with cutting-edge features (unstable)",
