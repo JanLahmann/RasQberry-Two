@@ -5,7 +5,7 @@ set -euo pipefail
 # RasQberry: QuBins (beta)
 # ============================================================================
 # Description: JupyterLab with the Qiskit version you choose, in a QuBins
-#   Docker container (ghcr.io/qubins/images), with the notebooks you choose.
+#   Docker container (ghcr.io/qubins-org/images), with the notebooks you choose.
 #   1. Which image: QuBins' monthly snapshots (Qiskit version, xl or small,
 #      date, download size); the tested one (the manifest's pin) first, the
 #      ones on this Pi marked. Offline: the images known from earlier.
@@ -122,7 +122,7 @@ reset_dialog() {
 
 # The digests of the QuBins images on this Pi, space-separated
 local_digests() {
-    docker images --digests --format '{{.Digest}}' ghcr.io/qubins/images 2>/dev/null \
+    docker images --digests --format '{{.Digest}}' ghcr.io/qubins-org/images 2>/dev/null \
         | grep '^sha256:' | sort -u | tr '\n' ' ' || true
 }
 
@@ -279,10 +279,11 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
     else
         # a snapshot gone meanwhile: its moving tag (2.6-xl-20261020 -> 2.6-xl)
         fallback=""
-        case "$LABEL" in *-20[0-9][0-9][0-9][0-9][0-9][0-9]) fallback="ghcr.io/qubins/images:${LABEL%-*}" ;; esac
+        case "$LABEL" in *-20[0-9][0-9][0-9][0-9][0-9][0-9]) fallback="ghcr.io/qubins-org/images:${LABEL%-*}" ;; esac
         rq_docker_pull "$IMAGE" "$TITLE $LABEL" "$MB" "$fallback"
     fi
     IMAGE="$RQ_DOCKER_PULLED"
+    rq_qubins_drop_old_org
     # Other QuBins images stay (dropping the older ones would remove Qiskit
     # Live's too): Remove a demo frees the space
 fi

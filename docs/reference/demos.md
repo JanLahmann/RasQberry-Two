@@ -151,7 +151,7 @@ Build quantum circuits with printed gate tiles on a printed board: a camera read
 
 Local JupyterLab quantum environment (QuBins signed community image) preloaded with the IBM Quantum Learning course notebooks (Docker container).
 
-- id `quantum-lab`; menu: Quantum Demos > Beta: try & tell us > Qiskit Live (QuBins); desktop: Beta: try & tell us window; needs internet, a 32 GB card (Docker); download about 890 MB on first start.
+- id `quantum-lab`; menu: Quantum Demos > Beta: try & tell us > Qiskit Live (QuBins); desktop: Beta: try & tell us window; needs internet, a 32 GB card (Docker); download about 1030 MB on first start.
 
 ### Quantum Paradoxes *(beta)*
 
@@ -163,7 +163,7 @@ Interactive Jupyter notebooks exploring quantum paradoxes and phenomena.
 
 JupyterLab with the Qiskit version you choose (QuBins Docker images), and the notebooks you choose: IBM Quantum Tutorials and Courses, Quantum Paradoxes, Fun with Quantum, or only your own work.
 
-- id `qubins`; menu: Quantum Demos > Beta: try & tell us > QuBins; desktop: Beta: try & tell us window; needs internet, a 32 GB card (Docker); download about 890 MB on first start.
+- id `qubins`; menu: Quantum Demos > Beta: try & tell us > QuBins; desktop: Beta: try & tell us window; needs internet, a 32 GB card (Docker); download about 1030 MB on first start.
 
 ### Workshop & Qiskit Server *(beta)*
 
