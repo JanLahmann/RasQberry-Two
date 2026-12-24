@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24T15:19:25Z",
+  "generated": "2026-12-24T20:58:49Z",
   "streams": {
     "stable": {
       "tag": null,
@@ -47,7 +47,9 @@
       "ab_extract_size": 12398362624,
       "ab_image_download_size": 2023053180,
       "highlights": [
-        "Development build - see release notes for details"
+        "Bump version to development-2026-12-19-115846",
+        "QuBins moved to qubins-org: re-pin Qiskit Live and QuBins (#471)",
+        "Generate RQB-images.json and RQB-releases.json for dev release development-2026-12-09-160445"
       ]
     }
   }
